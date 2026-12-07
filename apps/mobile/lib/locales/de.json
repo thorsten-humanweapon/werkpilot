@@ -1,0 +1,26 @@
+{
+  "auth": {
+    "title": "Anmelden",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "submit": "Anmelden",
+    "submitting": "Anmeldung läuft …",
+    "invalidCredentials": "E-Mail oder Passwort ist falsch.",
+    "logout": "Abmelden"
+  },
+  "tabs": {
+    "work-orders": "Aufträge",
+    "assets": "Anlagen",
+    "report": "Melden",
+    "search": "Suche",
+    "profile": "Profil"
+  },
+  "placeholder": "Dieser Bereich folgt in einem späteren Meilenstein.",
+  "profile": {
+    "workspace": "Workspace",
+    "role": "Rolle",
+    "jobTitle": "Berufsbezeichnung",
+    "groups": "Gruppen",
+    "none": "–"
+  }
+}
