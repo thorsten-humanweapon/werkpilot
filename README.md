@@ -20,7 +20,7 @@ Voraussetzungen: Node 22, pnpm 10, Docker.
 ```bash
 pnpm install
 pnpm db:start            # Supabase lokal (Migrationen + Seed)
-cp apps/web/.env.example apps/web/.env.local        # ANON_KEY aus `pnpm exec supabase status` eintragen
+cp apps/web/.env.example apps/web/.env.local        # PUBLISHABLE_KEY (sb_publishable_…) aus `pnpm exec supabase status` eintragen
 cp apps/mobile/.env.example apps/mobile/.env.local
 pnpm --filter @werkpilot/web dev     # http://localhost:3000
 pnpm --filter @werkpilot/mobile start  # Expo Go: QR-Code scannen
