@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Helvetica, Arial, sans-serif">
+  <defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#e6e9ee" stroke-width="1"/></pattern></defs>
+  <rect width="1000" height="600" fill="#fbfcfd"/><rect width="1000" height="600" fill="url(#g)"/>
+  <rect x="20" y="20" width="960" height="560" fill="none" stroke="#2f455a" stroke-width="8"/>
+  <text x="45" y="60" font-size="22" font-weight="bold" fill="#2f455a">Halle 1 – Abfüllung</text>
+  <rect x="80" y="170" width="560" height="70" rx="8" fill="#e1e8f0" stroke="#4a6785" stroke-width="2"/><text x="100" y="160" font-size="14" fill="#2f455a">Linie 1 – Glas</text>
+  <g fill="#9fb3c8"><circle cx="150" cy="205" r="24"/><rect x="230" y="185" width="60" height="40"/><rect x="340" y="185" width="80" height="40"/><rect x="470" y="190" width="150" height="30"/></g>
+  <rect x="360" y="355" width="560" height="70" rx="8" fill="#e1e8f0" stroke="#4a6785" stroke-width="2"/><text x="380" y="345" font-size="14" fill="#2f455a">Linie 2 – PET</text>
+  <g fill="#9fb3c8"><circle cx="430" cy="390" r="24"/><rect x="510" y="370" width="80" height="40"/><rect x="640" y="375" width="260" height="30"/></g>
+  <rect x="20" y="480" width="120" height="100" fill="#eef0f3" stroke="#5b6572"/><text x="80" y="535" font-size="13" text-anchor="middle" fill="#2b313a">Leitstand</text>
+  <path d="M980 250V330" stroke="#fbfcfd" stroke-width="12"/><text x="965" y="295" font-size="12" text-anchor="end" fill="#5b6572">Tor → Halle 2</text>
+</svg>

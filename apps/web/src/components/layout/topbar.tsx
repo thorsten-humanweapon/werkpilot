@@ -1,8 +1,9 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { Bell, Building2, CheckSquare, LogOut, Search, Sparkles } from "lucide-react";
+import { Bell, Building2, CheckSquare, LogOut, Sparkles } from "lucide-react";
 import { roleLabels, type Role } from "@werkpilot/shared";
 import { Button } from "@/components/ui/button";
+import { CommandPalette } from "./command-palette";
 
 type Props = {
   workspaceName: string;
@@ -29,15 +30,7 @@ export function Topbar({ workspaceName, fullName, role, onToggleAi, aiOpen }: Pr
         </select>
       </label>
 
-      <div className="relative ml-4 max-w-md flex-1">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" aria-hidden />
-        <input
-          type="search"
-          placeholder={`${t("topbar.search")}  ⌘K`}
-          aria-label={t("topbar.search")}
-          className="h-9 w-full rounded-md border border-neutral-200 bg-neutral-50 pl-9 pr-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-        />
-      </div>
+      <CommandPalette />
 
       <div className="ml-auto flex items-center gap-1">
         {/* Unread badge appears once notifications exist (W9). */}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Helvetica, Arial, sans-serif">
+  <defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#e6e9ee" stroke-width="1"/></pattern></defs>
+  <rect width="1000" height="600" fill="#fbfcfd"/><rect width="1000" height="600" fill="url(#g)"/>
+  <rect x="20" y="20" width="960" height="560" fill="none" stroke="#2f455a" stroke-width="8"/>
+  <text x="45" y="60" font-size="22" font-weight="bold" fill="#2f455a">Halle 2 – Prozesstechnik</text>
+  <rect x="120" y="180" width="260" height="120" rx="6" fill="#e1e8f0" stroke="#4a6785" stroke-width="2"/><text x="250" y="320" font-size="13" text-anchor="middle" fill="#2f455a">Tunnelpasteur</text>
+  <circle cx="500" cy="150" r="55" fill="#e1e8f0" stroke="#4a6785" stroke-width="2"/><text x="500" y="225" font-size="13" text-anchor="middle" fill="#2f455a">Mischtank</text>
+  <rect x="460" y="380" width="180" height="120" rx="6" fill="#e1e8f0" stroke="#4a6785" stroke-width="2"/><text x="550" y="520" font-size="13" text-anchor="middle" fill="#2f455a">CIP-Station</text>
+  <rect x="680" y="160" width="140" height="100" rx="6" fill="#e1e8f0" stroke="#4a6785" stroke-width="2"/><text x="750" y="280" font-size="13" text-anchor="middle" fill="#2f455a">Homogenisator</text>
+  <path d="M380 240H680M550 205V380" stroke="#9fb3c8" stroke-width="6" fill="none"/>
+</svg>
