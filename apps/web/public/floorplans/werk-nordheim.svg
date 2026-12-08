@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Helvetica, Arial, sans-serif">
+  <defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#e6e9ee" stroke-width="1"/></pattern></defs>
+  <rect width="1000" height="600" fill="#fbfcfd"/><rect width="1000" height="600" fill="url(#g)"/>
+  <text x="30" y="40" font-size="22" font-weight="bold" fill="#2f455a">Werk Nordheim – Lageplan</text>
+  <rect x="60" y="80" width="300" height="220" fill="#e1e8f0" stroke="#4a6785" stroke-width="3"/><text x="210" y="100" font-size="16" text-anchor="middle" fill="#2f455a">Halle 1</text>
+  <rect x="400" y="80" width="300" height="220" fill="#e1e8f0" stroke="#4a6785" stroke-width="3"/><text x="550" y="100" font-size="16" text-anchor="middle" fill="#2f455a">Halle 2</text>
+  <rect x="740" y="80" width="220" height="220" fill="#e1e8f0" stroke="#4a6785" stroke-width="3"/><text x="850" y="100" font-size="16" text-anchor="middle" fill="#2f455a">Halle 3</text>
+  <rect x="100" y="400" width="200" height="140" fill="#eef0f3" stroke="#5b6572" stroke-width="2"/><text x="200" y="420" font-size="14" text-anchor="middle" fill="#2b313a">Lager 1</text>
+  <rect x="350" y="400" width="200" height="140" fill="#eef0f3" stroke="#5b6572" stroke-width="2"/><text x="450" y="420" font-size="14" text-anchor="middle" fill="#2b313a">Lager 2</text>
+  <rect x="660" y="400" width="180" height="140" fill="#eef0f3" stroke="#5b6572" stroke-width="2"/><text x="750" y="420" font-size="14" text-anchor="middle" fill="#2b313a">Technikraum</text>
+  <path d="M0 350H1000" stroke="#9aa3ad" stroke-width="18" stroke-dasharray="40 20" opacity=".5"/><text x="960" y="340" font-size="12" text-anchor="end" fill="#5b6572">Werkstraße</text>
+</svg>

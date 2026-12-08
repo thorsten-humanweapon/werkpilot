@@ -1,5 +1,7 @@
 {
-  "app": { "tagline": "Instandhaltung mit KI-Assistent" },
+  "app": {
+    "tagline": "Instandhaltung mit KI-Assistent"
+  },
   "auth": {
     "title": "Anmelden",
     "subtitle": "Melde dich mit deiner E-Mail-Adresse an.",
@@ -28,7 +30,8 @@
     "notifications": "Benachrichtigungen",
     "tasks": "Aufgaben",
     "ai": "KI-Assistent",
-    "workspace": "Workspace"
+    "workspace": "Workspace",
+    "searchHint": "Anlagen suchen …"
   },
   "home": {
     "welcome": "Willkommen zurück, {name}",
@@ -48,11 +51,160 @@
     "defaultHourlyRate": "Standard-Stundensatz",
     "currency": "Währung",
     "noGroups": "Noch keine Gruppen angelegt.",
-    "membersCount": "{count, plural, =0 {keine Mitglieder} one {# Mitglied} other {# Mitglieder}}"
+    "membersCount": "{count, plural, =0 {keine Mitglieder} one {# Mitglied} other {# Mitglieder}}",
+    "assetTypes": "Anlagentypen",
+    "noAssetTypes": "Noch keine Anlagentypen.",
+    "addAssetType": "Typ anlegen"
   },
   "ai": {
     "title": "KI-Assistent",
     "placeholder": "Der KI-Assistent folgt in Meilenstein M7.",
     "close": "Schließen"
+  },
+  "search": {
+    "title": "Suche",
+    "placeholder": "Anlage nach Name, Nummer, Hersteller suchen …",
+    "empty": "Keine Treffer.",
+    "hint": "Mindestens 2 Zeichen eingeben.",
+    "open": "Suche öffnen",
+    "assets": "Anlagen",
+    "close": "Schließen"
+  },
+  "assets": {
+    "title": "Anlagen",
+    "new": "Anlage anlegen",
+    "import": "CSV-Import",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "deleteConfirm": "Anlage „{name}“ wirklich löschen?",
+    "deleteHasChildren": "Diese Anlage hat untergeordnete Anlagen und kann nicht gelöscht werden.",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "saved": "Gespeichert.",
+    "searchPlaceholder": "Name oder Nummer …",
+    "filter": "Filtern",
+    "reset": "Zurücksetzen",
+    "allStatuses": "Alle Status",
+    "allCriticalities": "Alle Kritikalitäten",
+    "allTypes": "Alle Typen",
+    "columns": "Spalten",
+    "expand": "Aufklappen: {name}",
+    "collapse": "Zuklappen: {name}",
+    "empty": "Noch keine Anlagen angelegt.",
+    "noResults": "Keine Anlagen gefunden.",
+    "resultCount": "{count, plural, one {# Anlage} other {# Anlagen}}",
+    "page": "Seite {page} von {pages}",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "perPage": "pro Seite",
+    "treeHint": "Hierarchie: Pfeil anklicken zum Aufklappen. Bei Suche oder Filter erscheint eine flache Liste.",
+    "col": {
+      "number": "Nummer",
+      "name": "Name",
+      "type": "Typ",
+      "status": "Status",
+      "criticality": "Kritikalität",
+      "group": "Verantwortliche Gruppe",
+      "manufacturer": "Hersteller",
+      "model": "Modell",
+      "serial_number": "Seriennummer",
+      "year_built": "Baujahr",
+      "updated_at": "Aktualisiert",
+      "category": "Kategorie",
+      "parent": "Übergeordnete Anlage",
+      "image": "Bild",
+      "children": "Untergeordnet"
+    },
+    "noParent": "– keine (oberste Ebene) –",
+    "noType": "– kein Typ –",
+    "noGroup": "– keine Gruppe –",
+    "newChild": "Untergeordnete Anlage anlegen",
+    "imageHint": "JPG, PNG oder WebP, max. 20 MB.",
+    "removeImage": "Bild entfernen",
+    "tabs": {
+      "overview": "Übersicht",
+      "floorplan": "Lageplan",
+      "requests": "Meldungen",
+      "workOrders": "Aufträge",
+      "plans": "Wartungspläne",
+      "parts": "Ersatzteile",
+      "files": "Dateien",
+      "children": "Untergeordnete Anlagen",
+      "notes": "Notizen",
+      "costs": "Kosten",
+      "activity": "Aktivitäten",
+      "qr": "QR-Code"
+    },
+    "emptyTab": "Noch keine Einträge.",
+    "comingWith": "Dieser Bereich wird mit Meilenstein {milestone} gefüllt.",
+    "noChildren": "Keine untergeordneten Anlagen.",
+    "notes": {
+      "placeholder": "Notiz schreiben … (@Name erwähnt Kollegen)",
+      "add": "Notiz speichern",
+      "empty": "Noch keine Notizen.",
+      "delete": "Notiz löschen"
+    },
+    "activity": {
+      "empty": "Noch keine Aktivitäten.",
+      "created": "hat die Anlage angelegt",
+      "updated": "hat geändert",
+      "deleted": "hat gelöscht",
+      "noteAdded": "hat eine Notiz geschrieben",
+      "noteDeleted": "hat eine Notiz gelöscht",
+      "system": "System"
+    },
+    "qr": {
+      "title": "QR-Code",
+      "hint": "Wer den Code scannt, kommt ohne Login auf die Meldeseite dieser Anlage (öffentliche Seite folgt mit Meilenstein M2).",
+      "print": "Etikett als PDF",
+      "printSubtree": "Etiketten für alle untergeordneten Anlagen",
+      "regenerate": "Neuen QR-Code erzeugen",
+      "regenerateConfirm": "Der alte QR-Code funktioniert danach nicht mehr. Fortfahren?",
+      "url": "Adresse",
+      "token": "Token"
+    },
+    "floorplan": {
+      "title": "Lageplan",
+      "none": "Noch kein Lageplan hinterlegt.",
+      "upload": "Lageplan hochladen",
+      "replace": "Lageplan ersetzen",
+      "remove": "Lageplan entfernen",
+      "edit": "Pins bearbeiten",
+      "done": "Fertig",
+      "unplaced": "Noch nicht platziert",
+      "place": "Platzieren",
+      "placeHint": "Jetzt auf den Plan klicken, um „{name}“ zu platzieren.",
+      "allPlaced": "Alle untergeordneten Anlagen sind platziert.",
+      "open": "Anlage öffnen",
+      "removePin": "Pin entfernen",
+      "legend": "Legende",
+      "dragHint": "Pins lassen sich mit der Maus verschieben.",
+      "pinLabel": "{name}, {status}",
+      "noChildren": "Diese Anlage hat noch keine untergeordneten Anlagen, die platziert werden könnten."
+    },
+    "importPage": {
+      "title": "Anlagen per CSV importieren",
+      "intro": "Lade eine CSV-Datei hoch (Trennzeichen Semikolon oder Komma, z. B. aus Excel). Pflichtspalten: Nummer und Name. Vorhandene Nummern werden aktualisiert, neue angelegt. Unbekannte Anlagentypen werden automatisch angelegt.",
+      "template": "Vorlage herunterladen",
+      "file": "CSV-Datei",
+      "preview": "Vorschau",
+      "rows": "{count, plural, one {# Zeile} other {# Zeilen}}",
+      "newCount": "{count} neu",
+      "updateCount": "{count} werden aktualisiert",
+      "errors": "Bitte zuerst diese Fehler in der Datei beheben:",
+      "ignored": "Ignorierte Spalten: {columns}",
+      "start": "Import starten",
+      "success": "Import abgeschlossen: {created} angelegt, {updated} aktualisiert.",
+      "line": "Zeile {line}",
+      "toList": "Zur Anlagenliste"
+    },
+    "errors": {
+      "duplicateNumber": "Diese Nummer ist bereits vergeben.",
+      "forbidden": "Dafür fehlt dir die Berechtigung.",
+      "generic": "Speichern fehlgeschlagen: {message}",
+      "upload": "Datei konnte nicht hochgeladen werden.",
+      "fileTooLarge": "Die Datei ist größer als 20 MB.",
+      "fileType": "Bitte ein Bild (JPG, PNG, WebP, SVG) hochladen."
+    }
   }
 }

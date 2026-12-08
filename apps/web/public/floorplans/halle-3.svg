@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Helvetica, Arial, sans-serif">
+  <defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#e6e9ee" stroke-width="1"/></pattern></defs>
+  <rect width="1000" height="600" fill="#fbfcfd"/><rect width="1000" height="600" fill="url(#g)"/>
+  <rect x="20" y="20" width="960" height="560" fill="none" stroke="#2f455a" stroke-width="8"/>
+  <text x="45" y="60" font-size="22" font-weight="bold" fill="#2f455a">Halle 3 – Logistik</text>
+  <rect x="200" y="230" width="200" height="140" rx="6" fill="#e1e8f0" stroke="#4a6785" stroke-width="2"/><text x="300" y="390" font-size="13" text-anchor="middle" fill="#2f455a">Palettierer</text>
+  <rect x="400" y="280" width="420" height="40" fill="#9fb3c8"/><text x="600" y="345" font-size="13" text-anchor="middle" fill="#2f455a">Förderband Versand</text>
+  <circle cx="800" cy="180" r="50" fill="#e1e8f0" stroke="#4a6785" stroke-width="2"/><text x="800" y="250" font-size="13" text-anchor="middle" fill="#2f455a">Stretchwickler</text>
+  <g fill="#eef0f3" stroke="#5b6572"><rect x="80" y="460" width="160" height="90"/><rect x="280" y="460" width="160" height="90"/><rect x="480" y="460" width="160" height="90"/></g>
+  <text x="360" y="575" font-size="12" text-anchor="middle" fill="#5b6572">Versandrampen</text>
+</svg>

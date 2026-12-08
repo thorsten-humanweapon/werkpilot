@@ -37,3 +37,15 @@ export async function toggleMembership(formData: FormData) {
   }
   revalidatePath("/settings");
 }
+
+const assetTypeName = z.string().trim().min(1).max(60);
+
+export async function createAssetType(formData: FormData) {
+  const { profile, workspace } = await getSession();
+  if (!can(profile.role, "masterdata.manage")) return;
+  const name = assetTypeName.safeParse(formData.get("name"));
+  if (!name.success) return;
+  const supabase = await createClient();
+  await supabase.from("asset_types").insert({ workspace_id: workspace.id, name: name.data, icon: "cog" });
+  revalidatePath("/settings");
+}

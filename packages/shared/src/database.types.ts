@@ -43,6 +43,102 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"asset_notes": {
+                  Row: {
+                    "asset_id": string,"body": string,"created_at": string,"created_by": string | null,"id": string,"updated_at": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "asset_id": string,"body": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"updated_at"?: string,"workspace_id": string
+                  }
+                  Update: {
+                    "asset_id"?: string,"body"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"updated_at"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "asset_notes_asset_id_workspace_id_fkey"
+      columns: ["asset_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "asset_list"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "asset_notes_asset_id_workspace_id_fkey"
+      columns: ["asset_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "assets"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "asset_notes_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"asset_types": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"icon": string | null,"id": string,"name": string,"updated_at": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"icon"?: string | null,"id"?: string,"name": string,"updated_at"?: string,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"icon"?: string | null,"id"?: string,"name"?: string,"updated_at"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "asset_types_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"assets": {
+                  Row: {
+                    "asset_type_id": string | null,"category": Database["public"]['Enums']["asset_category"],"created_at": string,"created_by": string | null,"criticality": number,"custom_fields": NonNullable<Json>,"floorplan_image_url": string | null,"floorplan_x": number | null,"floorplan_y": number | null,"id": string,"image_url": string | null,"manufacturer": string | null,"model": string | null,"name": string,"number": string,"parent_id": string | null,"qr_token": string,"responsible_group_id": string | null,"search": unknown,"serial_number": string | null,"status": Database["public"]['Enums']["asset_status"],"updated_at": string,"workspace_id": string,"year_built": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "asset_type_id"?: string | null,"category"?: Database["public"]['Enums']["asset_category"],"created_at"?: string,"created_by"?: string | null,"criticality"?: number,"custom_fields"?: NonNullable<Json>,"floorplan_image_url"?: string | null,"floorplan_x"?: number | null,"floorplan_y"?: number | null,"id"?: string,"image_url"?: string | null,"manufacturer"?: string | null,"model"?: string | null,"name": string,"number": string,"parent_id"?: string | null,"qr_token"?: string,"responsible_group_id"?: string | null,"search"?: never,"serial_number"?: string | null,"status"?: Database["public"]['Enums']["asset_status"],"updated_at"?: string,"workspace_id": string,"year_built"?: number | null
+                  }
+                  Update: {
+                    "asset_type_id"?: string | null,"category"?: Database["public"]['Enums']["asset_category"],"created_at"?: string,"created_by"?: string | null,"criticality"?: number,"custom_fields"?: NonNullable<Json>,"floorplan_image_url"?: string | null,"floorplan_x"?: number | null,"floorplan_y"?: number | null,"id"?: string,"image_url"?: string | null,"manufacturer"?: string | null,"model"?: string | null,"name"?: string,"number"?: string,"parent_id"?: string | null,"qr_token"?: string,"responsible_group_id"?: string | null,"search"?: never,"serial_number"?: string | null,"status"?: Database["public"]['Enums']["asset_status"],"updated_at"?: string,"workspace_id"?: string,"year_built"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "assets_asset_type_id_workspace_id_fkey"
+      columns: ["asset_type_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "asset_types"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "assets_parent_id_workspace_id_fkey"
+      columns: ["parent_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "asset_list"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "assets_parent_id_workspace_id_fkey"
+      columns: ["parent_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "assets"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "assets_responsible_group_id_workspace_id_fkey"
+      columns: ["responsible_group_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "user_groups"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "assets_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"counters": {
                   Row: {
                     "entity": string,"next_value": number,"workspace_id": string
@@ -152,10 +248,51 @@ isOneToOne: false
                 }
           }
           Views: {
-            [_ in never]: never
+            "asset_list": {
+                  Row: {
+                    "asset_type_id": string | null,"category": Database["public"]['Enums']["asset_category"],"child_count": number | null,"criticality": number,"floorplan_x": number | null,"floorplan_y": number | null,"group_name": string | null,"id": string,"manufacturer": string | null,"model": string | null,"name": string,"number": string,"parent_id": string | null,"responsible_group_id": string | null,"serial_number": string | null,"status": Database["public"]['Enums']["asset_status"],"type_icon": string | null,"type_name": string | null,"updated_at": string,"workspace_id": string,"year_built": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "assets_asset_type_id_workspace_id_fkey"
+      columns: ["asset_type_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "asset_types"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "assets_parent_id_workspace_id_fkey"
+      columns: ["parent_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "asset_list"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "assets_parent_id_workspace_id_fkey"
+      columns: ["parent_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "assets"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "assets_responsible_group_id_workspace_id_fkey"
+      columns: ["responsible_group_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "user_groups"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "assets_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
           }
           Functions: {
-            "app_is_admin":
+            "app_can_manage_masterdata":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"app_is_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "app_role":
@@ -164,12 +301,36 @@ isOneToOne: false
 "app_workspace_id":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"asset_ancestors":
+{ Args: { "p_asset_id": string }; Returns: {
+              "depth": number,"id": string,"name": string,"number": string
+            }[]
+                           },
+"asset_subtree":
+{ Args: { "p_asset_id": string }; Returns: {
+              "depth": number,"id": string,"name": string,"number": string,"qr_token": string
+            }[]
+                           },
+"generate_qr_token":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"import_assets":
+{ Args: { "p_rows": Json }; Returns: Json
+                           },
 "next_number":
 { Args: { "p_entity": string }; Returns: number
+                           },
+"prefix_tsquery":
+{ Args: { "p_query": string }; Returns: unknown
+                           },
+"search_assets":
+{ Args: { "p_limit"?: number,"p_query": string }; Returns: {
+              "category": Database["public"]['Enums']["asset_category"],"id": string,"name": string,"number": string,"parent_name": string,"rank": number,"status": Database["public"]['Enums']["asset_status"],"type_name": string
+            }[]
                            }
           }
           Enums: {
-            "user_role": "admin"|"planner"|"technician"
+            "asset_category": "location"|"asset","asset_status": "in_operation"|"restricted"|"stopped","user_role": "admin"|"planner"|"technician"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -289,7 +450,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "user_role": ["admin", "planner", "technician"]
+            "asset_category": ["location", "asset"],"asset_status": ["in_operation", "restricted", "stopped"],"user_role": ["admin", "planner", "technician"]
           }
         }
 } as const

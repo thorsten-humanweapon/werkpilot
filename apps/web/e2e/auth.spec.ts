@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-const PASSWORD = "werkpilot123";
+import { PASSWORD } from "./helpers";
 
 async function login(page: Page, email: string, password = PASSWORD) {
   await page.goto("/login");
