@@ -23,6 +23,8 @@ import { DeleteAssetButton } from "./delete-button";
 import { Floorplan } from "./floorplan";
 import { Notes } from "./notes";
 import { RegenerateQrButton } from "./regenerate-qr";
+import { AssetRequests } from "./requests";
+import { WorkOrderTable, WORK_ORDER_COLUMNS, type WorkOrderRow } from "@/components/work-orders/work-order-table";
 
 const allTabs = [
   "overview", "floorplan", "requests", "workOrders", "plans", "parts", "files", "children", "notes", "costs", "activity", "qr",
@@ -30,7 +32,7 @@ const allTabs = [
 type Tab = (typeof allTabs)[number];
 /** Tabs whose data arrive with later milestones (SPEC 12). */
 const comingWith: Partial<Record<Tab, string>> = {
-  requests: "M2", workOrders: "M3", plans: "M5", parts: "M4", files: "M3", costs: "M8",
+  plans: "M5", parts: "M4", files: "M3", costs: "M8",
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -64,7 +66,7 @@ export default async function AssetPage({
   const tab: Tab = (tabs as readonly string[]).includes(tabParam ?? "") ? (tabParam as Tab) : "overview";
   const isManager = can(profile.role, "masterdata.manage");
 
-  const [{ data: ancestors }, { data: children }, { count: noteCount }] = await Promise.all([
+  const [{ data: ancestors }, { data: children }, { count: noteCount }, { count: requestCount }, { count: workOrderCount }] = await Promise.all([
     supabase.rpc("asset_ancestors", { p_asset_id: id }),
     supabase
       .from("asset_list")
@@ -72,10 +74,17 @@ export default async function AssetPage({
       .eq("parent_id", id)
       .order("number"),
     supabase.from("asset_notes").select("id", { count: "exact", head: true }).eq("asset_id", id),
+    supabase.from("work_requests").select("id", { count: "exact", head: true }).eq("asset_id", id),
+    supabase.from("work_orders").select("id", { count: "exact", head: true }).eq("asset_id", id),
   ]);
   const childList = children ?? [];
 
-  const counts: Partial<Record<Tab, number>> = { children: childList.length, notes: noteCount ?? 0 };
+  const counts: Partial<Record<Tab, number>> = {
+    children: childList.length,
+    notes: noteCount ?? 0,
+    requests: requestCount ?? 0,
+    workOrders: workOrderCount ?? 0,
+  };
 
   return (
     <div className="flex flex-col gap-5">
@@ -194,6 +203,8 @@ export default async function AssetPage({
           </div>
         ) : null}
 
+        {tab === "requests" ? <AssetRequests assetId={id} /> : null}
+        {tab === "workOrders" ? <AssetWorkOrders assetId={id} /> : null}
         {tab === "notes" ? <Notes assetId={id} userId={userId} isAdmin={profile.role === "admin"} /> : null}
         {tab === "activity" ? <ActivityList assetId={id} /> : null}
         {tab === "qr" ? <QrPanel id={id} token={asset.qr_token} name={asset.name} number={asset.number} canEdit={isManager} hasChildren={childList.length > 0} /> : null}
@@ -302,4 +313,15 @@ async function QrPanel(props: { id: string; token: string; name: string; number:
       </div>
     </div>
   );
+}
+
+async function AssetWorkOrders({ assetId }: { assetId: string }) {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("work_order_list")
+    .select(WORK_ORDER_COLUMNS)
+    .eq("asset_id", assetId)
+    .order("created_at", { ascending: false })
+    .limit(100);
+  return <WorkOrderTable rows={(data ?? []) as WorkOrderRow[]} hideAsset />;
 }

@@ -97,8 +97,8 @@ test("create, edit and delete an asset; pin color follows status", async ({ page
   await expect(page.getByTestId("notes").locator("mark")).toHaveText("@Jonas Weber");
 
   // Empty tabs for later milestones
-  await page.goto(`${assetUrl}?tab=workOrders`);
-  await expect(page.getByTestId("empty-tab")).toContainText("M3");
+  await page.goto(`${assetUrl}?tab=parts`);
+  await expect(page.getByTestId("empty-tab")).toContainText("M4");
 
   // Delete
   await page.goto(assetUrl);

@@ -34,7 +34,7 @@ const icons: Record<WebNavKey, LucideIcon> = {
   settings: Settings,
 };
 
-export function Sidebar() {
+export function Sidebar({ badges }: { badges?: Partial<Record<WebNavKey, number>> }) {
   const pathname = usePathname();
   const t = useTranslations("nav");
   return (
@@ -62,6 +62,16 @@ export function Sidebar() {
                 >
                   <Icon className="h-4 w-4" aria-hidden />
                   {t(item.key)}
+                  {badges?.[item.key] ? (
+                    <span
+                      className="ml-auto rounded-full bg-info px-1.5 text-xs font-semibold text-white"
+                      data-testid={`nav-badge-${item.key}`}
+                      title={t("badge", { count: badges[item.key]! })}
+                      aria-hidden
+                    >
+                      {badges[item.key]}
+                    </span>
+                  ) : null}
                 </Link>
               </li>
             );
