@@ -49,3 +49,15 @@ export async function createAssetType(formData: FormData) {
   await supabase.from("asset_types").insert({ workspace_id: workspace.id, name: name.data, icon: "cog" });
   revalidatePath("/settings");
 }
+
+/** S15 „Meldeformular-Optionen“: e-mail in the public request form optional or mandatory. */
+export async function setRequestEmailRequired(formData: FormData) {
+  const { profile, workspace } = await getSession();
+  if (!can(profile.role, "workspace.manage")) return;
+  const supabase = await createClient();
+  await supabase
+    .from("workspaces")
+    .update({ request_email_required: formData.get("request_email_required") === "on" })
+    .eq("id", workspace.id);
+  revalidatePath("/settings");
+}

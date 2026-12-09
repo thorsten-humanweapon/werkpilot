@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { getSession } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
-import { createAssetType, createGroup, toggleMembership } from "./actions";
+import { createAssetType, createGroup, setRequestEmailRequired, toggleMembership } from "./actions";
 import { AssetIcon } from "@/components/assets/asset-icon";
 
 export const metadata = { title: "Einstellungen" };
@@ -39,6 +39,32 @@ export default async function SettingsPage() {
             <div><dt className="text-neutral-600">{t("currency")}</dt><dd className="font-medium">{workspace.currency}</dd></div>
             <div><dt className="text-neutral-600">{t("defaultHourlyRate")}</dt><dd className="font-medium">{money.format(workspace.default_hourly_rate)}</dd></div>
           </dl>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("requestForm.title")}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {can(profile.role, "workspace.manage") ? (
+            <form action={setRequestEmailRequired} className="flex flex-wrap items-center gap-4 text-sm">
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  name="request_email_required"
+                  defaultChecked={workspace.request_email_required}
+                  className="h-4 w-4 accent-primary-600"
+                  data-testid="email-required"
+                />
+                {t("requestForm.emailRequired")}
+              </label>
+              <Button type="submit" size="sm" variant="outline">{t("requestForm.save")}</Button>
+            </form>
+          ) : (
+            <p className="text-sm">{workspace.request_email_required ? t("requestForm.emailRequired") : t("requestForm.emailOptional")}</p>
+          )}
+          <p className="mt-2 text-xs text-neutral-600">{t("requestForm.hint")}</p>
         </CardContent>
       </Card>
 

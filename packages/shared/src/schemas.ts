@@ -13,6 +13,8 @@ export const workspaceSchema = z.object({
   locale: z.string().default("de"),
   currency: z.string().length(3).default("EUR"),
   default_hourly_rate: z.number().nonnegative().default(65),
+  /** Public request form: e-mail mandatory (SPEC 13 default: optional). */
+  request_email_required: z.boolean().default(false),
 });
 export type Workspace = z.infer<typeof workspaceSchema>;
 

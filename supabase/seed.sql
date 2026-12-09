@@ -128,3 +128,57 @@ insert into public.asset_notes (workspace_id, asset_id, body, created_by) values
   ('00000000-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000202',
    'Etikettenleim-Aggregat ausgefallen, Ersatzteil ist bestellt.',
    '10000000-0000-4000-8000-000000000005');
+
+-- ---------------------------------------------------------------------------
+-- M2: work requests (oldest first, so WR numbers follow the dates) and the work orders
+-- created from approved ones. Statuses are set afterwards like the review functions do.
+-- ---------------------------------------------------------------------------
+create or replace function pg_temp.seed_request(
+  p_id text, p_asset text, p_status text, p_types text[], p_description text, p_ago interval,
+  p_email text default null, p_reporter text default null
+) returns void language sql as $$
+  insert into public.work_requests (id, workspace_id, asset_id, reported_asset_status, failure_types, description,
+                                    reporter_email, reporter_user_id, created_by, created_at, updated_at)
+  values (('50000000-0000-4000-8000-' || p_id)::uuid, '00000000-0000-4000-8000-000000000001',
+          ('40000000-0000-4000-8000-' || p_asset)::uuid, p_status::public.reported_asset_status,
+          p_types::public.failure_type[], p_description, p_email,
+          case when p_reporter is null then null else ('10000000-0000-4000-8000-' || p_reporter)::uuid end,
+          case when p_reporter is null then null else ('10000000-0000-4000-8000-' || p_reporter)::uuid end,
+          now() - p_ago, now() - p_ago);
+$$;
+
+select pg_temp.seed_request('000000000001', '000000000101', 'restricted', '{mechanical}',
+  'Füllventile 7 und 12 tropfen nach, Füllhöhe schwankt.', interval '9 days', null, '000000000002');
+select pg_temp.seed_request('000000000002', '000000000202', 'stopped', '{electrical}',
+  'Leimaggregat Etikettierer heizt nicht mehr auf, Fehlermeldung E-214 am Panel.', interval '6 days', 'schichtleitung@demo-getraenke.example');
+select pg_temp.seed_request('000000000003', '000000000102', 'running', '{mechanical}',
+  'Verschließer quietscht beim Anlauf.', interval '5 days', null, '000000000003');
+select pg_temp.seed_request('000000000004', '000000000302', 'restricted', '{software,electrical}',
+  'CIP-Programm 3 bricht nach dem Laugenschritt ab, Leitfähigkeitssensor zeigt Sprünge.', interval '20 hours');
+select pg_temp.seed_request('000000000005', '000000000401', 'stopped', '{mechanical}',
+  'Palettierer steht: Greiferkopf fährt nicht mehr hoch, Lichtschranke 3 meldet Störung. Versand staut sich.', interval '3 hours',
+  'versand@demo-getraenke.example');
+select pg_temp.seed_request('000000000006', '000000000501', 'running', '{other}',
+  'Ungewöhnliches Brummen am Verdichter 2, Temperaturen aber normal.', interval '40 minutes');
+
+insert into public.work_orders (id, workspace_id, subject, description, type, priority, status, asset_id, assigned_group_id,
+                                source, work_request_id, reported_asset_status, created_by, created_at, updated_at)
+values
+  ('60000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000001',
+   'Füllventile 7 und 12 abdichten', 'Füllventile 7 und 12 tropfen nach, Füllhöhe schwankt.', 'repair', 'high', 'open',
+   '40000000-0000-4000-8000-000000000101', '30000000-0000-4000-8000-000000000001', 'work_request',
+   '50000000-0000-4000-8000-000000000001', 'restricted', '10000000-0000-4000-8000-000000000001', now() - interval '8 days', now() - interval '8 days'),
+  ('60000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000001',
+   'Leimaggregat Etikettierer L2 instand setzen', 'Leimaggregat heizt nicht auf, Fehler E-214.', 'repair', 'urgent', 'open',
+   '40000000-0000-4000-8000-000000000202', '30000000-0000-4000-8000-000000000002', 'work_request',
+   '50000000-0000-4000-8000-000000000002', 'stopped', '10000000-0000-4000-8000-000000000001', now() - interval '6 days', now() - interval '6 days');
+
+update public.work_requests set status = 'approved', work_order_id = '60000000-0000-4000-8000-000000000001',
+  decided_by = '10000000-0000-4000-8000-000000000001', decided_at = now() - interval '8 days'
+  where id = '50000000-0000-4000-8000-000000000001';
+update public.work_requests set status = 'approved', work_order_id = '60000000-0000-4000-8000-000000000002',
+  decided_by = '10000000-0000-4000-8000-000000000001', decided_at = now() - interval '6 days'
+  where id = '50000000-0000-4000-8000-000000000002';
+update public.work_requests set status = 'rejected', rejection_reason = 'Kein Defekt: Anlaufgeräusch ist normal, Schmierung läuft über den Wartungsplan.',
+  decided_by = '10000000-0000-4000-8000-000000000004', decided_at = now() - interval '4 days'
+  where id = '50000000-0000-4000-8000-000000000003';

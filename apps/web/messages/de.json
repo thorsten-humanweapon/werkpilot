@@ -23,7 +23,8 @@
     "files": "Dateien",
     "dashboard": "Dashboard",
     "templates": "Vorlagen",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "badge": "{count, plural, one {# neue} other {# neue}}"
   },
   "topbar": {
     "search": "Suchen …",
@@ -54,7 +55,14 @@
     "membersCount": "{count, plural, =0 {keine Mitglieder} one {# Mitglied} other {# Mitglieder}}",
     "assetTypes": "Anlagentypen",
     "noAssetTypes": "Noch keine Anlagentypen.",
-    "addAssetType": "Typ anlegen"
+    "addAssetType": "Typ anlegen",
+    "requestForm": {
+      "title": "Meldeformular (QR-Code)",
+      "emailRequired": "E-Mail-Adresse im öffentlichen Meldeformular ist Pflicht",
+      "emailOptional": "E-Mail-Adresse im öffentlichen Meldeformular ist freiwillig",
+      "save": "Speichern",
+      "hint": "Anonyme Melder erreichen das Formular über den QR-Code einer Anlage, ohne Login."
+    }
   },
   "ai": {
     "title": "KI-Assistent",
@@ -155,7 +163,7 @@
     },
     "qr": {
       "title": "QR-Code",
-      "hint": "Wer den Code scannt, kommt ohne Login auf die Meldeseite dieser Anlage (öffentliche Seite folgt mit Meilenstein M2).",
+      "hint": "Wer den Code scannt, kommt ohne Login auf die öffentliche Seite dieser Anlage und kann dort eine Störung melden.",
       "print": "Etikett als PDF",
       "printSubtree": "Etiketten für alle untergeordneten Anlagen",
       "regenerate": "Neuen QR-Code erzeugen",
@@ -205,6 +213,163 @@
       "upload": "Datei konnte nicht hochgeladen werden.",
       "fileTooLarge": "Die Datei ist größer als 20 MB.",
       "fileType": "Bitte ein Bild (JPG, PNG, WebP, SVG) hochladen."
+    }
+  },
+  "public": {
+    "notFoundTitle": "QR-Code nicht gefunden",
+    "notFoundText": "Dieser Code ist ungültig oder wurde ersetzt. Bitte wende dich an die Instandhaltung vor Ort.",
+    "currentStatus": "Aktueller Status:",
+    "createRequest": "Meldung erstellen",
+    "qrIntro": "Du siehst eine Störung an dieser Anlage? Melde sie hier, ohne Login und ohne App.",
+    "back": "Zurück",
+    "formTitle": "Störung melden",
+    "doneTitle": "Danke, deine Meldung ist angekommen.",
+    "doneNumber": "Meldungsnummer:",
+    "doneText": "Die Instandhaltung prüft die Meldung und kümmert sich darum.",
+    "backToAsset": "Zurück zur Anlage",
+    "privacy": {
+      "title": "Datenschutzhinweis für Störmeldungen",
+      "p1": "Über das Meldeformular speichern wir nur, was du selbst eingibst: Anlagenstatus, Fehlertyp, Beschreibung, Fotos oder Videos und, falls angegeben, deine E-Mail-Adresse.",
+      "p2": "Zum Schutz vor Missbrauch wird deine IP-Adresse nur als nicht rückrechenbarer Hashwert für höchstens einen Tag gespeichert.",
+      "p3": "Die Daten dienen ausschließlich der Bearbeitung der Störung durch die Instandhaltung des Betriebs. Ansprechpartner ist der Betreiber der Anlage."
+    }
+  },
+  "requestForm": {
+    "status": "Wie läuft die Anlage gerade?",
+    "types": "Was für ein Fehler ist es?",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Was ist passiert? Wo genau? Seit wann?",
+    "dictate": "Sprechen",
+    "dictateStop": "Stopp",
+    "dictateHint": "Tippen oder auf „Sprechen“ drücken und diktieren.",
+    "listening": "Ich höre zu …",
+    "files": "Fotos oder Videos",
+    "addFiles": "Foto/Video aufnehmen oder auswählen",
+    "filesHint": "Bis zu {max} Dateien, je max. 20 MB (JPG, PNG, HEIC, MP4, MOV).",
+    "unnamedFile": "Datei",
+    "removeFile": "{name} entfernen",
+    "email": "E-Mail für Rückfragen",
+    "optional": "freiwillig",
+    "emailHint": "Nur für Rückfragen zu dieser Meldung.",
+    "privacy": "Mit dem Absenden stimmst du der Verarbeitung deiner Angaben zur Störungsbehebung zu. <link>Datenschutzhinweis</link>",
+    "submit": "Anfrage senden",
+    "sending": "Wird gesendet …",
+    "fileErrors": {
+      "tooManyFiles": "Höchstens 3 Dateien.",
+      "fileTooLarge": "Eine Datei ist größer als 20 MB.",
+      "fileType": "Bitte nur Fotos oder Videos (JPG, PNG, WebP, HEIC, MP4, MOV, WebM)."
+    },
+    "errors": {
+      "status": "Bitte den Anlagenstatus wählen.",
+      "types": "Bitte mindestens einen Fehlertyp wählen.",
+      "description": "Bitte beschreibe kurz, was los ist.",
+      "email": "Bitte gib deine E-Mail-Adresse an.",
+      "rateLimited": "Zu viele Meldungen in kurzer Zeit. Bitte versuche es in ein paar Minuten noch einmal.",
+      "notFound": "Diese Anlage wurde nicht gefunden. Bitte scanne den QR-Code erneut.",
+      "network": "Keine Verbindung. Bitte prüfe dein Netz und versuche es noch einmal.",
+      "generic": "Die Meldung konnte nicht gesendet werden. Bitte versuche es noch einmal."
+    }
+  },
+  "requests": {
+    "title": "Meldungen",
+    "new": "Meldung erstellen",
+    "submit": "Meldung speichern",
+    "chooseAsset": "– Anlage wählen –",
+    "filterLabel": "Status",
+    "filter": {
+      "new": "Neu",
+      "approved": "Genehmigt",
+      "rejected": "Abgelehnt",
+      "done": "Erledigt",
+      "all": "Alle"
+    },
+    "heading": {
+      "new": "Alle neuen Meldungen",
+      "approved": "Genehmigte Meldungen",
+      "rejected": "Abgelehnte Meldungen",
+      "done": "Erledigte Meldungen",
+      "all": "Alle Meldungen"
+    },
+    "empty": {
+      "new": "Keine neuen Meldungen.",
+      "approved": "Keine genehmigten Meldungen.",
+      "rejected": "Keine abgelehnten Meldungen.",
+      "done": "Keine erledigten Meldungen.",
+      "all": "Noch keine Meldungen.",
+      "asset": "Zu dieser Anlage gibt es noch keine Meldungen."
+    },
+    "searchPlaceholder": "Nummer, Anlage oder Text …",
+    "search": "Suchen",
+    "noResults": "Keine Meldungen gefunden.",
+    "resultCount": "{count, plural, one {# Meldung} other {# Meldungen}}",
+    "page": "Seite {page} von {pages}",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "perPage": "pro Seite",
+    "anonymous": "Anonym (QR)",
+    "attachmentCount": "{count, plural, one {# Anhang} other {# Anhänge}}",
+    "attachments": "Anhänge",
+    "close": "Schließen",
+    "currentAssetStatus": "Aktuell:",
+    "reviewHint": "Planer und Admins prüfen neue Meldungen.",
+    "rejectedBy": "Abgelehnt von {name} am {date}",
+    "workOrderCreated": "Genehmigt von {name}, Auftrag erzeugt:",
+    "col": {
+      "status": "Status",
+      "number": "ID",
+      "asset": "Anlage",
+      "assetStatus": "Anlagenstatus",
+      "failureTypes": "Fehlertypen",
+      "description": "Beschreibung",
+      "workOrder": "Auftrag",
+      "createdBy": "Erstellt von",
+      "createdAt": "Erstellt am"
+    },
+    "review": {
+      "workOrderTab": "Auftrag aus Meldung",
+      "rejectTab": "Ablehnen",
+      "prefillHint": "Vorbefüllt aus der Meldung (ab M7 übernimmt das die KI). Prüfen, anpassen, genehmigen.",
+      "subject": "Betreff",
+      "description": "Beschreibung",
+      "type": "Typ",
+      "priority": "Priorität",
+      "group": "Gruppe",
+      "noGroup": "– keine Gruppe –",
+      "assetStatusChange": "Beim Genehmigen wechselt der Anlagenstatus von „{from}“ auf „{to}“.",
+      "assetStatusSame": "Der Anlagenstatus bleibt „{status}“.",
+      "approve": "Genehmigen",
+      "reason": "Grund",
+      "reasonOther": "– frei formulieren –",
+      "reasonText": "Erläuterung",
+      "reasonPlaceholder": "z. B. „bereits als WR-000012 gemeldet“",
+      "reject": "Ablehnen",
+      "approved": "Genehmigt. Auftrag {number} wurde angelegt.",
+      "rejected": "Meldung abgelehnt."
+    },
+    "errors": {
+      "forbidden": "Dafür fehlt dir die Berechtigung.",
+      "notFound": "Meldung nicht gefunden.",
+      "reasonRequired": "Bitte einen Grund wählen oder angeben.",
+      "assetRequired": "Bitte eine Anlage wählen.",
+      "generic": "Speichern fehlgeschlagen: {message}"
+    }
+  },
+  "workOrders": {
+    "title": "Aufträge",
+    "m2Hint": "Aufträge entstehen hier aus genehmigten Meldungen. Detailansicht, Anweisungen und Abschluss folgen mit Meilenstein M3.",
+    "empty": "Noch keine Aufträge.",
+    "manual": "Manuell",
+    "fromRequest": "Meldung {number}",
+    "col": {
+      "number": "ID",
+      "subject": "Betreff",
+      "status": "Status",
+      "priority": "Priorität",
+      "type": "Typ",
+      "asset": "Anlage",
+      "group": "Gruppe",
+      "origin": "Herkunft",
+      "createdAt": "Erstellt am"
     }
   }
 }

@@ -43,7 +43,7 @@ Auf einem echten Handy in `apps/mobile/.env.local` statt `127.0.0.1` die LAN-IP 
 ```bash
 pnpm lint && pnpm typecheck && pnpm test   # ESLint, tsc, Vitest + Jest
 pnpm db:test                               # pgTAP: RLS-Mandantentrennung, Anlagen-Regeln
-pnpm e2e                                   # Playwright: Login, Mandantentrennung, Anlagen
+pnpm e2e                                   # Playwright: Login, Mandantentrennung, Anlagen, QR-Meldungen
 pnpm db:types                              # DB-Typen nach Schemaänderung neu erzeugen
 ```
 
@@ -56,6 +56,17 @@ pnpm db:types                              # DB-Typen nach Schemaänderung neu e
 - Globale Suche: ⌘K / Strg+K (Postgres-Volltextsuche, deutsch).
 - CSV-Import: `/assets/import` (Vorlage dort herunterladbar), Semikolon oder Komma, atomar über `import_assets()`.
 - Bilder liegen im privaten Storage-Bucket `workspace-files` unter `{workspace_id}/…`.
+
+## Meldungen & öffentliche QR-Seite (M2)
+
+- `/qr/[token]` (P1): öffentliche Anlagenseite ohne Login, mobil optimiert → „Meldung erstellen“.
+- `/public/assets/[id]/request?token=…` (P2): Meldeformular mit Anlagenstatus, Fehlertypen (mit Erklärtext), Beschreibung (Tippen oder Spracheingabe, Zähler x/1000), bis zu 3 Fotos/Videos à 20 MB, E-Mail (optional, unter Einstellungen auf Pflicht schaltbar), Datenschutzhinweis. Danach Bestätigungsseite mit Meldungsnummer.
+- Der Browser des Melders spricht nur mit der Web-App (`/public/work-requests`), die an die Edge Function `public-work-request` weiterreicht. Dort: Rate-Limit pro IP (5 in 10 min, IP nur als Hash gespeichert) und pro QR-Token (30 pro Stunde), Honeypot-Feld statt Captcha, Upload in den privaten Bucket. Limits per Function-Secret `PUBLIC_REQUEST_LIMIT_PER_IP` / `PUBLIC_REQUEST_LIMIT_PER_TOKEN` änderbar.
+- `/requests` (S2): Liste „Alle neuen Meldungen“ (neueste oben, „Steht“ rot hinterlegt), Filter Neu/Genehmigt/Abgelehnt/Erledigt/Alle, Suche. Detail-Panel mit Fotos/Videos und „Auftrag aus Meldung“: vorbefüllt (Betreff aus erstem Satz, Typ Reparatur, Priorität aus Anlagenstatus + Kritikalität, Gruppe der Anlage). **Genehmigen** erzeugt atomar den Auftrag (`WO-…`) und setzt den Anlagenstatus (steht/eingeschränkt), **Ablehnen** braucht einen Grund. Nur Planer und Admins prüfen.
+- Eingeloggte Nutzer melden über `/requests/new` (auch aus dem Anlagen-Tab „Meldungen“).
+- `/work-orders` zeigt vorerst die erzeugten Aufträge (Detail, Anweisungen, Abschluss folgen mit M3).
+- Handy im WLAN: `NEXT_PUBLIC_APP_URL=http://<IP-des-Rechners>:3000` in `apps/web/.env.local`, dann zeigen QR-Codes diese Adresse. Supabase muss dafür nicht im WLAN erreichbar sein.
+- Neue Edge Functions werden beim `supabase start` geladen: nach dem Update einmal `pnpm db:stop && pnpm db:start`.
 
 ## Mandanten & Rechte
 
