@@ -117,6 +117,16 @@ describe("draftWorkOrderFromRequest", () => {
     expect(p("running", 4)).toBe("low");
   });
 
+  it("does not repeat the asset name and keeps colons inside the sentence", () => {
+    const d = draftWorkOrderFromRequest({
+      description: "Palettierer steht: Greiferkopf fährt nicht hoch. Versand staut sich.",
+      reported_asset_status: "stopped",
+      failure_types: ["mechanical"],
+      asset,
+    });
+    expect(d.subject).toBe("Palettierer steht: Greiferkopf fährt nicht hoch");
+  });
+
   it("shortens long first sentences", () => {
     const d = draftWorkOrderFromRequest({ description: "a".repeat(150), reported_asset_status: "running", failure_types: ["other"], asset });
     expect(d.subject.length).toBeLessThanOrEqual("Palettierer: ".length + 80);

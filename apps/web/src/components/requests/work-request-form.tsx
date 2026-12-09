@@ -61,6 +61,7 @@ export function WorkRequestForm({
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const fileInput = useRef<HTMLInputElement>(null);
+  const clearError = (k: string) => setFieldErrors((e) => (e[k] ? { ...e, [k]: "" } : e));
   const speech = useSpeechInput((text) =>
     setDescription((prev) => `${prev}${prev && !prev.endsWith(" ") ? " " : ""}${text}`.slice(0, WORK_REQUEST_DESCRIPTION_MAX)),
   );
@@ -125,7 +126,7 @@ export function WorkRequestForm({
                   status === s ? active : "border-neutral-200 text-neutral-800",
                 )}
               >
-                <input type="radio" name="reported_asset_status" value={s} className="sr-only" checked={status === s} onChange={() => setStatus(s)} />
+                <input type="radio" name="reported_asset_status" value={s} className="sr-only" checked={status === s} onChange={() => { setStatus(s); clearError("reported_asset_status"); }} />
                 <Icon className="h-5 w-5" aria-hidden />
                 {reportedAssetStatusLabels[s]}
               </label>
@@ -150,7 +151,10 @@ export function WorkRequestForm({
               name="failure_types"
               value={ft}
               checked={types.includes(ft)}
-              onChange={(e) => setTypes((prev) => (e.target.checked ? [...prev, ft] : prev.filter((x) => x !== ft)))}
+              onChange={(e) => {
+                setTypes((prev) => (e.target.checked ? [...prev, ft] : prev.filter((x) => x !== ft)));
+                clearError("failure_types");
+              }}
               className="mt-0.5 h-5 w-5 accent-primary-600"
             />
             <span className="flex flex-col">
@@ -182,7 +186,10 @@ export function WorkRequestForm({
           id="wr-description"
           name="description"
           value={description}
-          onChange={(e) => setDescription(e.target.value.slice(0, WORK_REQUEST_DESCRIPTION_MAX))}
+          onChange={(e) => {
+            setDescription(e.target.value.slice(0, WORK_REQUEST_DESCRIPTION_MAX));
+            clearError("description");
+          }}
           maxLength={WORK_REQUEST_DESCRIPTION_MAX}
           rows={5}
           placeholder={t("descriptionPlaceholder")}
@@ -247,7 +254,7 @@ export function WorkRequestForm({
           <label htmlFor="wr-email" className="text-sm font-semibold">
             {t("email")} {emailRequired ? "*" : <span className="font-normal text-neutral-600">({t("optional")})</span>}
           </label>
-          <Input id="wr-email" name="email" type="email" inputMode="email" autoComplete="email" className="h-11 text-base" />
+          <Input id="wr-email" name="email" type="email" inputMode="email" autoComplete="email" className="h-11 text-base" onChange={() => clearError("email")} />
           <p className="text-xs text-neutral-600">{t("emailHint")}</p>
           {err("email")}
         </div>

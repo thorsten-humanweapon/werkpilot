@@ -171,7 +171,7 @@ export type WorkOrderDraft = {
 
 /**
  * Rule-based prefill for „Auftrag aus Meldung“ (W6, until the AI takes over in M7):
- * subject from the first sentence, type repair, priority from reported status and asset criticality,
+ * subject from the first sentence (with asset name unless already mentioned), type repair, priority from reported status and asset criticality,
  * group from the asset's responsible group.
  */
 export function draftWorkOrderFromRequest(input: {
@@ -181,9 +181,13 @@ export function draftWorkOrderFromRequest(input: {
   asset: { name: string; criticality: number; responsible_group_id: string | null };
 }): WorkOrderDraft {
   const text = input.description.trim().replace(/\s+/g, " ");
-  const firstSentence = text.split(/(?<=[.!?])\s|[\n:]/)[0]?.replace(/[.!?]+$/, "") ?? "";
+  const firstSentence = text.split(/(?<=[.!?])\s|\n/)[0]?.replace(/[.!?]+$/, "") ?? "";
   const short = firstSentence.length > 80 ? `${firstSentence.slice(0, 79).trimEnd()}…` : firstSentence;
-  const subject = `${input.asset.name}: ${short || failureTypeLabels[input.failure_types[0] ?? "other"]}`.slice(0, 200);
+  // Prefix the asset name unless the reporter already named it ("Palettierer steht: …").
+  const named = short.toLowerCase().includes(input.asset.name.toLowerCase());
+  const subject = (
+    !short ? `${input.asset.name}: ${failureTypeLabels[input.failure_types[0] ?? "other"]}` : named ? short : `${input.asset.name}: ${short}`
+  ).slice(0, 200);
 
   const critical = input.asset.criticality >= 3;
   const priority: WorkOrderPriority =

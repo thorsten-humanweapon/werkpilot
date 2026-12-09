@@ -36,7 +36,7 @@ export async function WorkOrderTable({ rows, highlight, hideAsset }: { rows: Wor
         <tbody>
           {rows.map((w) => (
             <tr key={w.id} data-testid="work-order-row" className={cn("border-t border-neutral-100", w.id === highlight && "bg-primary-50")}>
-              <td className="px-4 py-2 font-mono text-xs font-medium">{w.number}</td>
+              <td className="whitespace-nowrap px-4 py-2 font-mono text-xs font-medium">{w.number}</td>
               <td className="py-2 pr-3">{w.subject}</td>
               <td className="py-2 pr-3"><WorkOrderStatusBadge status={w.status} /></td>
               <td className="py-2 pr-3"><PriorityBadge priority={w.priority} /></td>
@@ -47,7 +47,7 @@ export async function WorkOrderTable({ rows, highlight, hideAsset }: { rows: Wor
                 </td>
               )}
               <td className="py-2 pr-3 text-xs">{w.group_name ?? "–"}</td>
-              <td className="py-2 pr-3 text-xs">
+              <td className="whitespace-nowrap py-2 pr-3 text-xs">
                 {w.work_request_id ? (
                   <Link href={`/requests?status=all&open=${w.work_request_id}`} className="text-primary-700 hover:underline">
                     {t("fromRequest", { number: w.work_request_number ?? "" })}
