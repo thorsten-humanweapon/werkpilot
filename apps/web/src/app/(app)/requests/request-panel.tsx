@@ -126,7 +126,7 @@ export async function RequestPanel({ id, closeHref, canReview }: { id: string; c
           <div className="rounded-md border border-green-200 bg-green-50 p-3" data-testid="panel-work-order">
             <p className="text-xs text-neutral-600">{t("workOrderCreated", { name: r.decider?.full_name ?? "–" })}</p>
             <p className="mt-1 font-medium">
-              <Link href={`/work-orders?open=${wo.id}`} className="font-mono text-primary-700 hover:underline">{wo.number}</Link> · {wo.subject}
+              <Link href={`/work-orders/${wo.id}`} className="font-mono text-primary-700 hover:underline">{wo.number}</Link> · {wo.subject}
             </p>
             <p className="text-xs text-neutral-600">{workOrderStatusLabels[wo.status]}</p>
           </div>
