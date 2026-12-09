@@ -8,3 +8,4 @@ export * from "./assets";
 export * from "./csv";
 export * from "./assetImport";
 export * from "./workRequests";
+export * from "./workOrders";

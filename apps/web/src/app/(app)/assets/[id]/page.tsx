@@ -24,6 +24,7 @@ import { Floorplan } from "./floorplan";
 import { Notes } from "./notes";
 import { RegenerateQrButton } from "./regenerate-qr";
 import { AssetRequests } from "./requests";
+import { FileList } from "@/components/files/file-list";
 import { WorkOrderTable, WORK_ORDER_COLUMNS, type WorkOrderRow } from "@/components/work-orders/work-order-table";
 
 const allTabs = [
@@ -32,7 +33,7 @@ const allTabs = [
 type Tab = (typeof allTabs)[number];
 /** Tabs whose data arrive with later milestones (SPEC 12). */
 const comingWith: Partial<Record<Tab, string>> = {
-  plans: "M5", parts: "M4", files: "M3", costs: "M8",
+  plans: "M5", parts: "M4", costs: "M8",
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -204,7 +205,10 @@ export default async function AssetPage({
         ) : null}
 
         {tab === "requests" ? <AssetRequests assetId={id} /> : null}
-        {tab === "workOrders" ? <AssetWorkOrders assetId={id} /> : null}
+        {tab === "workOrders" ? <AssetWorkOrders assetId={id} canPlan={can(profile.role, "workorders.plan")} /> : null}
+        {tab === "files" ? (
+          <FileList entityType="asset" entityId={id} canUpload userId={userId} isAdmin={profile.role === "admin"} />
+        ) : null}
         {tab === "notes" ? <Notes assetId={id} userId={userId} isAdmin={profile.role === "admin"} /> : null}
         {tab === "activity" ? <ActivityList assetId={id} /> : null}
         {tab === "qr" ? <QrPanel id={id} token={asset.qr_token} name={asset.name} number={asset.number} canEdit={isManager} hasChildren={childList.length > 0} /> : null}
@@ -315,7 +319,8 @@ async function QrPanel(props: { id: string; token: string; name: string; number:
   );
 }
 
-async function AssetWorkOrders({ assetId }: { assetId: string }) {
+async function AssetWorkOrders({ assetId, canPlan }: { assetId: string; canPlan: boolean }) {
+  const t = await getTranslations("workOrders");
   const supabase = await createClient();
   const { data } = await supabase
     .from("work_order_list")
@@ -323,5 +328,17 @@ async function AssetWorkOrders({ assetId }: { assetId: string }) {
     .eq("asset_id", assetId)
     .order("created_at", { ascending: false })
     .limit(100);
-  return <WorkOrderTable rows={(data ?? []) as WorkOrderRow[]} hideAsset />;
+  return (
+    <div className="flex flex-col gap-3">
+      {canPlan ? (
+        <div>
+          <Link href={`/work-orders/new?asset=${assetId}`} className={buttonVariants({ size: "sm" })}>
+            <Plus className="h-4 w-4" aria-hidden />
+            {t("new")}
+          </Link>
+        </div>
+      ) : null}
+      <WorkOrderTable rows={(data ?? []) as WorkOrderRow[]} hideAsset />
+    </div>
+  );
 }

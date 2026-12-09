@@ -182,3 +182,70 @@ update public.work_requests set status = 'approved', work_order_id = '60000000-0
 update public.work_requests set status = 'rejected', rejection_reason = 'Kein Defekt: Anlaufgeräusch ist normal, Schmierung läuft über den Wartungsplan.',
   decided_by = '10000000-0000-4000-8000-000000000004', decided_at = now() - interval '4 days'
   where id = '50000000-0000-4000-8000-000000000003';
+
+-- ---------------------------------------------------------------------------
+-- M3: procedure templates (one release checklist with signature), procedures on open orders,
+-- assignments and one manual inspection order.
+-- ---------------------------------------------------------------------------
+insert into public.procedure_templates (id, workspace_id, name, description, is_release, created_by) values
+  ('70000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000001', 'Füllventile prüfen und abdichten',
+   'Sichtprüfung und Dichtungswechsel an Füllventilen der Abfüllanlagen.', false, '10000000-0000-4000-8000-000000000004'),
+  ('70000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000001', 'Elektrische Sichtprüfung',
+   'Schaltschrank, Leitungen und Schutzleiter nach DGUV V3 (Sichtprüfung).', false, '10000000-0000-4000-8000-000000000004'),
+  ('70000000-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000001', 'Freigabe nach Instandsetzung',
+   'Abschließende Freigabe der Anlage für die Produktion. Erst nach allen anderen Anweisungen möglich.', true, '10000000-0000-4000-8000-000000000001');
+
+insert into public.procedure_template_steps (workspace_id, template_id, position, title, instruction, field_type, unit, required)
+select '00000000-0000-4000-8000-000000000001', ('70000000-0000-4000-8000-00000000000' || t)::uuid, pos, title, instr, ft::public.procedure_field_type, unit, req
+from (values
+  (1, 0, 'Anlage abschalten und gegen Wiedereinschalten sichern', 'Hauptschalter aus, Schloss anbringen (LOTO).', 'check', null, true),
+  (1, 1, 'Produktzufuhr schließen und Ventilblock drucklos machen', null, 'check', null, true),
+  (1, 2, 'Dichtungen der betroffenen Füllventile tauschen', 'Ventilnummern im Kommentar notieren.', 'text', null, true),
+  (1, 3, 'Prüfdruck nach Montage', 'Sollwert 2,5 bar ± 0,2 bar.', 'number', 'bar', true),
+  (1, 4, 'Foto der montierten Ventile', null, 'photo', null, false),
+  (2, 0, 'Schaltschrank außen unbeschädigt, Tür schließt', null, 'check', null, true),
+  (2, 1, 'Leitungen und Steckverbindungen ohne Scheuerstellen', null, 'check', null, true),
+  (2, 2, 'Schutzleiterwiderstand', 'Grenzwert ≤ 0,3 Ω.', 'number', 'Ω', true),
+  (2, 3, 'Bemerkungen', null, 'text', null, false),
+  (3, 0, 'Schutzeinrichtungen vollständig montiert', null, 'check', null, true),
+  (3, 1, 'Werkzeug und Material entfernt, Bereich gereinigt', null, 'check', null, true),
+  (3, 2, 'Probelauf ohne Auffälligkeiten', null, 'check', null, true),
+  (3, 3, 'Freigabe durch verantwortliche Person', 'Mit der Unterschrift wird die Anlage für die Produktion freigegeben.', 'signature', null, true)
+) as v(t, pos, title, instr, ft, unit, req);
+
+update public.work_orders set assigned_user_ids = array['10000000-0000-4000-8000-000000000002'::uuid],
+  start_date = current_date, due_date = current_date + 2, estimated_minutes = 120
+  where id = '60000000-0000-4000-8000-000000000001';
+update public.work_orders set assigned_user_ids = array['10000000-0000-4000-8000-000000000005'::uuid],
+  start_date = current_date - 5, due_date = current_date - 1, estimated_minutes = 90
+  where id = '60000000-0000-4000-8000-000000000002';
+
+insert into public.work_orders (id, workspace_id, subject, description, type, priority, status, asset_id, assigned_group_id,
+                                assigned_user_ids, start_date, due_date, estimated_minutes, source, created_by, created_at, updated_at)
+values ('60000000-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000001',
+        'Elektrische Sichtprüfung Kälteanlage', 'Jährliche Sichtprüfung Schaltschrank und Zuleitungen.', 'inspection', 'medium', 'open',
+        '40000000-0000-4000-8000-000000000501', '30000000-0000-4000-8000-000000000002',
+        array['10000000-0000-4000-8000-000000000006'::uuid], current_date + 1, current_date + 7, 60, 'manual',
+        '10000000-0000-4000-8000-000000000004', now() - interval '2 days', now() - interval '2 days');
+
+create or replace function pg_temp.seed_procedure(p_wo text, p_template text, p_pos int) returns void language plpgsql as $$
+declare
+  v_id uuid := gen_random_uuid();
+  t public.procedure_templates%rowtype;
+begin
+  select * into t from public.procedure_templates where id = ('70000000-0000-4000-8000-' || p_template)::uuid;
+  insert into public.work_order_procedures (id, workspace_id, work_order_id, name, template_id, position, is_release, status)
+  values (v_id, t.workspace_id, ('60000000-0000-4000-8000-' || p_wo)::uuid, t.number || ' · ' || t.name, t.id, p_pos, t.is_release,
+          case when t.is_release then 'locked' else 'open' end::public.procedure_status);
+  insert into public.work_order_procedure_steps (workspace_id, procedure_id, work_order_id, position, title, instruction, field_type, unit, required)
+  select t.workspace_id, v_id, ('60000000-0000-4000-8000-' || p_wo)::uuid, s.position, s.title, s.instruction, s.field_type, s.unit, s.required
+    from public.procedure_template_steps s where s.template_id = t.id;
+end $$;
+
+select pg_temp.seed_procedure('000000000001', '000000000001', 0);
+select pg_temp.seed_procedure('000000000001', '000000000003', 1);
+select pg_temp.seed_procedure('000000000003', '000000000002', 0);
+
+insert into public.work_order_notes (workspace_id, work_order_id, body, created_by) values
+  ('00000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001',
+   'Dichtungssatz DS-40 liegt im Lager 1, Regal B3.', '10000000-0000-4000-8000-000000000004');
